@@ -41,3 +41,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## GitHub Pages
+
+This portfolio deploys from the `master` branch using GitHub Actions. In the repository's **Settings → Pages**, set the source to **GitHub Actions**. Each push to `master` will build and publish the site at <https://johnvarghese007.github.io/>.
+
+The sitemap is generated during the build at `/sitemap-index.xml` and is referenced from `public/robots.txt`.
