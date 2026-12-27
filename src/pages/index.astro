@@ -1,36 +1,49 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { projects } from '../data/projects';
+import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
 
 const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 ---
 
 <SiteLayout title="John Varghese | CS @ UCF '27">
-	<main>
-		<section id="about" class="profile-card" aria-label="Profile">
-			<figure class="profile-photo">
+	<main class="mx-auto max-w-[960px] px-6 pt-12 pb-20 max-[600px]:pt-8">
+		<section
+			id="about"
+			class="mx-auto mb-14 grid max-w-[430px] grid-cols-[190px_230px] grid-rows-[240px] gap-2 scroll-mt-24 max-[600px]:mb-10 max-[600px]:max-w-[340px] max-[600px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-[600px]:grid-rows-[180px] max-[600px]:scroll-mt-32"
+			aria-label="Profile"
+		>
+			<figure class="m-0 overflow-hidden rounded-[0.35rem] bg-profile-placeholder">
 				<img
+					class="block h-full w-full object-cover"
 					src={`${import.meta.env.BASE_URL}profile.jpg`}
 					alt="Profile photo of John Varghese"
 				/>
 			</figure>
-			<div class="profile-details">
-				<h1>John Varghese</h1>
-				<p>Honors CS @ UCF</p>
+			<div class="flex flex-col justify-center border border-neutral-border bg-white p-4 max-[600px]:min-h-0 max-[600px]:p-3">
+				<h1 class="mb-5 text-[clamp(1.6rem,4.5vw,2rem)] font-normal leading-[1.1] max-[600px]:mb-3 max-[600px]:text-[clamp(1.2rem,5vw,1.65rem)]">
+					John Varghese
+				</h1>
+				<p class="my-[0.2rem] max-[600px]:text-[0.9rem] max-[600px]:leading-[1.45]">
+					Honors CS @ UCF
+				</p>
 			</div>
 		</section>
 
-		<section class="biography" aria-labelledby="biography-heading">
-			<h2 id="biography-heading">Biography</h2>
-			<p>
+		<section class="mx-auto max-w-[780px]" aria-labelledby="biography-heading">
+			<h2 id="biography-heading" class="mb-3 text-[1.4rem] font-bold">
+				Biography
+			</h2>
+			<p class="my-4">
 				I am an undergraduate Computer Science student at the University of
 				Central Florida, expecting to graduate in May 2027, with graduate
 				coursework in software engineering and computer vision. My research has
 				primarily focused on software verification for parallel programs, with
 				recent work exploring privacy in multimodal data.
 			</p>
-			<nav class="social-links" aria-label="Social profiles and CV">
+			<nav class="mt-6 flex flex-wrap gap-5" aria-label="Social profiles and CV">
 				<a
+					class="text-accent underline underline-offset-[0.2em]"
 					href="https://github.com/JohnVarghese007"
 					target="_blank"
 					rel="noopener noreferrer"
@@ -38,6 +51,7 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 					GitHub
 				</a>
 				<a
+					class="text-accent underline underline-offset-[0.2em]"
 					href="https://www.linkedin.com/in/john-varghese-ucf/"
 					target="_blank"
 					rel="noopener noreferrer"
@@ -45,6 +59,7 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 					LinkedIn
 				</a>
 				<a
+					class="text-accent underline underline-offset-[0.2em]"
 					href={`${import.meta.env.BASE_URL}content/navbar/John-Varghese-2026.pdf`}
 					download="John-Varghese-2026.pdf"
 				>
@@ -53,17 +68,26 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 			</nav>
 		</section>
 
-		<section class="education" aria-labelledby="education-heading">
-			<h2 id="education-heading">Education</h2>
-			<h3>B.S. in Computer Science</h3>
-			<p>University of Central Florida · June 2024 – May 2027 (Expected)</p>
-			<p>GPA: 3.94 / 4.00</p>
+		<section
+			class="mx-auto mt-10 max-w-[780px] border-t border-neutral-border pt-4"
+			aria-labelledby="education-heading"
+		>
+			<h2 id="education-heading" class="mb-3 text-[1.4rem] font-bold">
+				Education
+			</h2>
+			<h3 class="m-0 text-[1.1rem]">B.S. in Computer Science</h3>
+			<p class="mt-1 text-accent-muted">
+				University of Central Florida · June 2024 – May 2027 (Expected)
+			</p>
+			<p class="mt-1 text-accent-muted">GPA: 3.94 / 4.00</p>
 		</section>
 
-		<div class="about-details">
-			<section class="about-section" aria-labelledby="research-heading">
-				<h2 id="research-heading">Research Interests</h2>
-				<ul class="interest-list">
+		<div class="mx-auto mt-12 grid max-w-[780px] grid-cols-2 gap-10 max-[600px]:mt-10 max-[600px]:grid-cols-1 max-[600px]:gap-7">
+			<section class="border-t border-neutral-border pt-4" aria-labelledby="research-heading">
+				<h2 id="research-heading" class="mb-4 text-[1.4rem] font-bold">
+					Research Interests
+				</h2>
+				<ul class="m-0 list-disc space-y-[0.35rem] pl-5">
 					<li>Applied AI and systems engineering</li>
 					<li>Privacy in multimodal data</li>
 					<li>Software verification and correctness</li>
@@ -71,48 +95,85 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 				</ul>
 			</section>
 
-			<section class="about-section" aria-labelledby="skills-heading">
-				<h2 id="skills-heading">Selected Skills &amp; Tools</h2>
-				<dl class="skill-list">
-					<div class="skill-group">
-						<dt>Systems</dt>
-						<dd>C, C++, OpenMP, MPI, pthreads</dd>
+			<section class="border-t border-neutral-border pt-4" aria-labelledby="skills-heading">
+				<h2 id="skills-heading" class="mb-4 text-[1.4rem] font-bold">
+					Selected Skills &amp; Tools
+				</h2>
+				<dl class="m-0 grid gap-[0.85rem]">
+					<div class="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 max-[600px]:grid-cols-[6.5rem_minmax(0,1fr)] max-[600px]:gap-2">
+						<dt class="font-bold text-accent-muted">Systems</dt>
+						<dd class="m-0">C, C++, OpenMP, MPI, pthreads</dd>
 					</div>
-					<div class="skill-group">
-						<dt>AI &amp; ML</dt>
-						<dd>Python, PyTorch</dd>
+					<div class="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 max-[600px]:grid-cols-[6.5rem_minmax(0,1fr)] max-[600px]:gap-2">
+						<dt class="font-bold text-accent-muted">AI &amp; ML</dt>
+						<dd class="m-0">Python, PyTorch</dd>
 					</div>
-					<div class="skill-group">
-						<dt>Development</dt>
-						<dd>Git, CMake, Docker, Astro, React, TypeScript</dd>
+					<div class="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 max-[600px]:grid-cols-[6.5rem_minmax(0,1fr)] max-[600px]:gap-2">
+						<dt class="font-bold text-accent-muted">Development</dt>
+						<dd class="m-0">Git, CMake, Docker, Astro, React, TypeScript</dd>
 					</div>
 				</dl>
 			</section>
 		</div>
 
-		<section id="experience" class="page-section" aria-labelledby="experience-heading">
-			<h2 id="experience-heading" class="page-title">Experience</h2>
-			<p class="page-intro">Research, teaching and leadership experience.</p>
-			<ol class="timeline">
-				<li class="timeline-item">
-					<p class="timeline-date">January 2027 – Present</p>
-					<article class="timeline-entry">
-						<h3>Undergraduate Teaching Assistant</h3>
-						<p class="timeline-meta">University of Central Florida</p>
-						<p>
+		<section
+			id="experience"
+			class="mx-auto mt-16 max-w-[780px] scroll-mt-24 max-[600px]:mt-12 max-[600px]:scroll-mt-32"
+			aria-labelledby="experience-heading"
+		>
+			<h2 id="experience-heading" class="mb-3 text-[clamp(1.75rem,4vw,2.25rem)] font-normal leading-[1.15]">
+				Experience
+			</h2>
+			<p class="mb-8 max-w-[680px] text-accent-muted">
+				Research, teaching and leadership experience.
+			</p>
+			<ol class="mt-10 mb-0 ml-2 list-none p-0">
+				<li class="relative grid grid-cols-[11rem_minmax(0,1fr)] gap-6 border-l border-accent-border pb-8 pl-6 last:pb-0 before:absolute before:top-[0.3rem] before:left-[-0.4rem] before:h-[0.7rem] before:w-[0.7rem] before:rounded-full before:border-2 before:border-page before:bg-accent before:content-[''] max-[600px]:grid-cols-1 max-[600px]:gap-1 max-[600px]:pl-5">
+					<p class="m-0 text-[0.95rem] font-bold text-accent-muted">
+						January 2027 – Present
+					</p>
+					<article>
+						<h3 class="m-0 text-[1.2rem] font-bold leading-[1.3]">
+							Undergraduate Teaching Assistant (Incoming)
+						</h3>
+						<p class="mt-1 mb-3 text-accent-muted">
+							University of Central Florida
+						</p>
+						<p class="mt-4 last:mb-0">
 							Support grading and facilitate office hours for CAP 4630 under
 							Dr. Ahmed during the Spring 2027 semester.
 						</p>
 					</article>
 				</li>
-				<li class="timeline-item">
-					<p class="timeline-date">May 2026 – Present</p>
-					<article class="timeline-entry">
-						<h3>Undergraduate Researcher</h3>
-						<p class="timeline-meta">
+				<li class="relative grid grid-cols-[11rem_minmax(0,1fr)] gap-6 border-l border-accent-border pb-8 pl-6 last:pb-0 before:absolute before:top-[0.3rem] before:left-[-0.4rem] before:h-[0.7rem] before:w-[0.7rem] before:rounded-full before:border-2 before:border-page before:bg-accent before:content-[''] max-[600px]:grid-cols-1 max-[600px]:gap-1 max-[600px]:pl-5">
+					<p class="m-0 text-[0.95rem] font-bold text-accent-muted">
+						August 2026 – Present
+					</p>
+					<article>
+						<h3 class="m-0 text-[1.2rem] font-bold leading-[1.3]">
+							Senior Design Project Manager &amp; Backend Developer
+						</h3>
+						<p class="mt-1 mb-3 text-accent-muted">
+							University of Central Florida · Polaris Senior Design
+						</p>
+						<p class="mt-4 last:mb-0">
+							Coordinate planning, sponsor communication, and milestones for a
+							10-person team building a high-precision indoor-mapping platform.
+						</p>
+					</article>
+				</li>
+				<li class="relative grid grid-cols-[11rem_minmax(0,1fr)] gap-6 border-l border-accent-border pb-8 pl-6 last:pb-0 before:absolute before:top-[0.3rem] before:left-[-0.4rem] before:h-[0.7rem] before:w-[0.7rem] before:rounded-full before:border-2 before:border-page before:bg-accent before:content-[''] max-[600px]:grid-cols-1 max-[600px]:gap-1 max-[600px]:pl-5">
+					<p class="m-0 text-[0.95rem] font-bold text-accent-muted">
+						May 2026 – Present
+					</p>
+					<article>
+						<h3 class="m-0 text-[1.2rem] font-bold leading-[1.3]">
+							Undergraduate Researcher
+						</h3>
+						<p class="mt-1 mb-3 text-accent-muted">
 							University of Central Florida · Advisor: Dr. Liqiang Wang
 						</p>
-						<p>
+						<p class="mt-4 last:mb-0">
 							Investigate LLM-driven verification of parallel code, focusing on
 							OpenMP and pthreads. Evaluate model reasoning on handwritten OpenMP
 							examples and explore applications to agentic guardrails and data-leak
@@ -120,12 +181,16 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 						</p>
 					</article>
 				</li>
-				<li class="timeline-item">
-					<p class="timeline-date">August 2025 – May 2026</p>
-					<article class="timeline-entry">
-						<h3>Development Team Member</h3>
-						<p class="timeline-meta">AI@UCF</p>
-						<p>
+				<li class="relative grid grid-cols-[11rem_minmax(0,1fr)] gap-6 border-l border-accent-border pb-8 pl-6 last:pb-0 before:absolute before:top-[0.3rem] before:left-[-0.4rem] before:h-[0.7rem] before:w-[0.7rem] before:rounded-full before:border-2 before:border-page before:bg-accent before:content-[''] max-[600px]:grid-cols-1 max-[600px]:gap-1 max-[600px]:pl-5">
+					<p class="m-0 text-[0.95rem] font-bold text-accent-muted">
+						August 2025 – May 2026
+					</p>
+					<article>
+						<h3 class="m-0 text-[1.2rem] font-bold leading-[1.3]">
+							Development Team Member
+						</h3>
+						<p class="mt-1 mb-3 text-accent-muted">AI@UCF</p>
+						<p class="mt-4 last:mb-0">
 							Developed and maintained web components using Astro and React as part
 							of a six-person team. Participated in sprint planning, code reviews,
 							and iterative feature delivery.
@@ -135,367 +200,48 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
 			</ol>
 		</section>
 
-		<section id="projects" class="page-section" aria-labelledby="projects-heading">
-			<h2 id="projects-heading" class="page-title">Projects</h2>
-			<p class="page-intro">A few selected projects. See the full list for details.</p>
-			<div class="featured-project-grid">
+		<section
+			id="projects"
+			class="mx-auto mt-16 max-w-[780px] scroll-mt-24 max-[600px]:mt-12 max-[600px]:scroll-mt-32"
+			aria-labelledby="projects-heading"
+		>
+			<h2 id="projects-heading" class="mb-3 text-[clamp(1.75rem,4vw,2.25rem)] font-normal leading-[1.15]">
+				Projects
+			</h2>
+			<p class="mb-8 max-w-[680px] text-accent-muted">
+				A few selected projects. See the full list for details.
+			</p>
+			<div class="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-4">
 				{
 					featuredProjects.map((project) => (
-						<article class="featured-project">
-							<h3>
-								<a href={`${import.meta.env.BASE_URL}projects/#${project.slug}`}>
-									{project.name}
-								</a>
-							</h3>
-							<p class="featured-project-subtitle">{project.subtitle}</p>
-							<p class="featured-project-date">{project.dates}</p>
-							<p class="featured-project-summary">{project.summary}</p>
-							<p class="featured-project-technologies">
-								<strong>Tools:</strong> {project.technologies.join(', ')}
-							</p>
-							{
-								project.repositoryUrl && (
-									<a
-										class="repository-link"
-										href={project.repositoryUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										Source
-									</a>
-								)
-							}
-						</article>
+						<FeaturedProjectCard project={project} />
 					))
 				}
 			</div>
-			<a class="view-all-projects" href={`${import.meta.env.BASE_URL}projects/`}>
+			<a
+				class="mt-5 inline-block font-bold text-accent underline underline-offset-[0.2em]"
+				href={`${import.meta.env.BASE_URL}projects/`}
+			>
 				View all projects
 			</a>
 		</section>
 
-		<section id="publications" class="page-section" aria-labelledby="publications-heading">
-			<h2 id="publications-heading" class="page-title">Publications</h2>
-			<p class="page-intro">Research publications and scholarly work.</p>
-			<p class="empty-state">No publications yet.</p>
+		<!--
+		<section
+			id="publications"
+			class="mx-auto mt-16 max-w-[780px] scroll-mt-24 max-[600px]:mt-12 max-[600px]:scroll-mt-32"
+			aria-labelledby="publications-heading"
+		>
+			<h2 id="publications-heading" class="mb-3 text-[clamp(1.75rem,4vw,2.25rem)] font-normal leading-[1.15]">
+				Publications
+			</h2>
+			<p class="mb-8 max-w-[680px] text-accent-muted">
+				Research publications and scholarly work.
+			</p>
+			<p class="my-4 border-l-2 border-accent-border bg-accent-surface px-6 py-5 text-accent-muted">
+				No publications yet.
+			</p>
 		</section>
+		-->
 	</main>
 </SiteLayout>
-
-<style>
-	.profile-card {
-		display: grid;
-		grid-template-columns: 190px 230px;
-		grid-template-rows: 240px;
-		gap: 0.5rem;
-		max-width: 430px;
-		margin: 0 auto 3.5rem;
-	}
-
-	.profile-photo {
-		margin: 0;
-		overflow: hidden;
-		border-radius: 0.35rem;
-		background: #eef2f6;
-	}
-
-	.profile-photo img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.profile-details {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		padding: 1rem;
-		border: 1px solid var(--neutral-border);
-		background: #fff;
-	}
-
-	.profile-details h1 {
-		margin: 0 0 1.25rem;
-		font-size: clamp(1.6rem, 4.5vw, 2rem);
-		font-weight: 400;
-		line-height: 1.1;
-	}
-
-	.profile-details p {
-		margin: 0.2rem 0;
-	}
-
-	.biography {
-		max-width: 780px;
-		margin: 0 auto;
-	}
-
-	.biography h2 {
-		margin: 0 0 0.75rem;
-		font-size: 1.4rem;
-		font-weight: 700;
-	}
-
-	.social-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-		margin-top: 1.5rem;
-	}
-
-	.social-links a {
-		color: var(--accent);
-		text-underline-offset: 0.2em;
-	}
-
-	.education {
-		max-width: 780px;
-		margin: 2.5rem auto 0;
-		padding-top: 1rem;
-		border-top: 1px solid var(--neutral-border);
-	}
-
-	.education h2 {
-		margin: 0 0 0.75rem;
-		font-size: 1.4rem;
-		font-weight: 700;
-	}
-
-	.education h3 {
-		margin: 0;
-		font-size: 1.1rem;
-	}
-
-	.education p {
-		margin: 0.25rem 0 0;
-		color: var(--accent-muted);
-	}
-
-	.about-details {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 2.5rem;
-		max-width: 780px;
-		margin: 3rem auto 0;
-	}
-
-	.about-section {
-		padding-top: 1rem;
-		border-top: 1px solid var(--neutral-border);
-	}
-
-	.about-section h2 {
-		margin: 0 0 1rem;
-		font-size: 1.4rem;
-		font-weight: 700;
-	}
-
-	.interest-list {
-		margin: 0;
-		padding-left: 1.25rem;
-	}
-
-	.interest-list li + li {
-		margin-top: 0.35rem;
-	}
-
-	.skill-list {
-		display: grid;
-		gap: 0.85rem;
-		margin: 0;
-	}
-
-	.skill-group {
-		display: grid;
-		grid-template-columns: 7rem minmax(0, 1fr);
-		gap: 0.75rem;
-	}
-
-	.skill-group dt {
-		color: var(--accent-muted);
-		font-weight: 700;
-	}
-
-	.skill-group dd {
-		margin: 0;
-	}
-
-	.page-section {
-		max-width: 780px;
-		margin: 4rem auto 0;
-	}
-
-	.timeline {
-		margin: 2.5rem 0 0 0.5rem;
-		padding: 0;
-		list-style: none;
-	}
-
-	.timeline-item {
-		position: relative;
-		display: grid;
-		grid-template-columns: 11rem minmax(0, 1fr);
-		gap: 1.5rem;
-		padding: 0 0 2rem 1.5rem;
-		border-left: 1px solid var(--accent-border);
-	}
-
-	.timeline-item::before {
-		position: absolute;
-		top: 0.3rem;
-		left: -0.4rem;
-		width: 0.7rem;
-		height: 0.7rem;
-		border: 2px solid #f7f9fc;
-		border-radius: 50%;
-		background: var(--accent);
-		content: "";
-	}
-
-	.timeline-item:last-child {
-		padding-bottom: 0;
-	}
-
-	.timeline-date {
-		margin: 0;
-		color: var(--accent-muted);
-		font-size: 0.95rem;
-		font-weight: 700;
-	}
-
-	.timeline-entry h3 {
-		margin: 0;
-		font-size: 1.2rem;
-		font-weight: 700;
-		line-height: 1.3;
-	}
-
-	.timeline-meta {
-		margin: 0.25rem 0 0.75rem;
-		color: var(--accent-muted);
-	}
-
-	.timeline-entry p:last-child {
-		margin-bottom: 0;
-	}
-
-	.featured-project-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-		gap: 1rem;
-	}
-
-	.featured-project {
-		padding: 1.25rem;
-		border: 1px solid var(--neutral-border);
-		border-left: 3px solid var(--accent);
-		background: #fff;
-	}
-
-	.featured-project h3 {
-		margin: 0;
-		font-size: 1.2rem;
-	}
-
-	.featured-project h3 a {
-		color: var(--accent);
-		text-decoration: none;
-	}
-
-	.featured-project h3 a:hover,
-	.featured-project h3 a:focus-visible {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.repository-link {
-		display: inline-block;
-		margin-top: 0.5rem;
-		color: var(--accent);
-		font-size: 0.92rem;
-		font-weight: 700;
-		text-underline-offset: 0.2em;
-	}
-
-	.featured-project-subtitle,
-	.featured-project-date,
-	.featured-project-technologies {
-		margin: 0.25rem 0 0;
-		color: var(--accent-muted);
-		font-size: 0.92rem;
-	}
-
-	.featured-project-date {
-		margin-top: 0;
-	}
-
-	.featured-project-summary {
-		margin: 0.75rem 0;
-	}
-
-	.view-all-projects {
-		display: inline-block;
-		margin-top: 1.25rem;
-		color: var(--accent);
-		font-weight: 700;
-		text-underline-offset: 0.2em;
-	}
-
-	.empty-state {
-		padding: 1.25rem 1.5rem;
-		border-left: 2px solid var(--accent-border);
-		background: var(--accent-surface);
-		color: var(--accent-muted);
-	}
-
-	@media (max-width: 600px) {
-		.about-details {
-			grid-template-columns: 1fr;
-			gap: 1.75rem;
-			margin-top: 2.5rem;
-		}
-
-		.page-section {
-			margin-top: 3rem;
-		}
-
-		.profile-card {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			grid-template-rows: 180px;
-			max-width: 340px;
-			margin-bottom: 2.5rem;
-		}
-
-		.profile-photo {
-			width: auto;
-		}
-
-		.profile-details {
-			min-height: 0;
-			padding: 0.75rem;
-		}
-
-		.profile-details h1 {
-			margin-bottom: 0.75rem;
-			font-size: clamp(1.2rem, 5vw, 1.65rem);
-		}
-
-		.profile-details p {
-			font-size: 0.9rem;
-			line-height: 1.45;
-		}
-
-		.skill-group {
-			grid-template-columns: 6.5rem minmax(0, 1fr);
-			gap: 0.5rem;
-		}
-
-		.timeline-item {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0.25rem;
-			padding-left: 1.25rem;
-		}
-
-	}
-</style>

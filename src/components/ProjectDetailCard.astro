@@ -1,0 +1,52 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article
+	id={project.slug}
+	class="scroll-mt-24 border border-neutral-border border-l-[3px] border-l-accent bg-white p-6 max-[600px]:scroll-mt-32 max-[600px]:p-[1.1rem]"
+>
+	<h2 class="m-0 text-[1.4rem]">{project.name}</h2>
+	<p class="mt-1 mb-3 text-accent-muted">{project.subtitle} · {project.dates}</p>
+	<p class="mt-0 mb-3">{project.summary}</p>
+	<p class="mt-0 mb-4 text-[0.95rem] text-accent-muted">
+		<strong>Technologies:</strong> {project.technologies.join(', ')}
+	</p>
+	{
+		project.repositoryUrl && (
+			<p class="my-4">
+				<a
+					class="font-bold text-accent underline underline-offset-[0.2em]"
+					href={project.repositoryUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Source
+				</a>
+			</p>
+		)
+	}
+	{
+		project.reportPath && (
+			<p class="my-4">
+				<a
+					class="font-bold text-accent underline underline-offset-[0.2em]"
+					href={`${import.meta.env.BASE_URL}${project.reportPath}`}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Report (PDF)
+				</a>
+			</p>
+		)
+	}
+	<ul class="m-0 list-disc space-y-2 pl-5">
+		{project.highlights.map((highlight) => <li>{highlight}</li>)}
+	</ul>
+</article>
