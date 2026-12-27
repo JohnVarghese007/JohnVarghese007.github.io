@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectDetailCard from '../components/ProjectDetailCard.astro';
+import { projects } from '../data/projects';
+---
+
+<SiteLayout title="Projects | John Varghese">
+	<main class="mx-auto max-w-[960px] px-6 pt-12 pb-20 max-[600px]:pt-8">
+		<h1 class="mb-3 text-[clamp(1.75rem,4vw,2.25rem)] font-normal leading-[1.15]">
+			All Projects
+		</h1>
+		<p class="mb-8 max-w-[680px] text-accent-muted">
+			Project details, technologies, and contributions.
+		</p>
+		<div class="grid gap-6">
+			{projects.map((project) => <ProjectDetailCard project={project} />)}
+		</div>
+	</main>
+</SiteLayout>

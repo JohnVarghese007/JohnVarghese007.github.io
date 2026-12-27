@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 interface Props {
 	title: string;
 }
@@ -8,7 +10,7 @@ const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth motion-reduce:scroll-auto">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
@@ -26,14 +28,40 @@ const baseUrl = import.meta.env.BASE_URL;
 		/>
 		<title>{title}</title>
 	</head>
-	<body>
-		<header class="site-header">
-			<a class="site-name" href={`${baseUrl}#about`}>John Varghese</a>
-			<nav aria-label="Main navigation">
-				<a href={`${baseUrl}#about`}>About</a>
-				<a href={`${baseUrl}#experience`}>Experience</a>
-				<a href={`${baseUrl}#projects`}>Projects</a>
-				<a href={`${baseUrl}#publications`}>Publications</a>
+	<body class="m-0 bg-page font-serif leading-[1.7] text-ink">
+		<header
+			class="site-header sticky top-0 z-10 mx-auto flex max-w-[960px] items-center justify-between gap-8 border-b border-neutral-border bg-page px-6 py-6 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-3"
+		>
+			<a class="text-[1.15rem] font-bold text-ink no-underline" href={`${baseUrl}#about`}>
+				John Varghese
+			</a>
+			<nav class="flex flex-wrap gap-5 max-[600px]:gap-x-4 max-[600px]:gap-y-2" aria-label="Main navigation">
+				<a
+					class="text-accent-muted no-underline hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline [&[aria-current=location]]:text-accent [&[aria-current=location]]:underline underline-offset-[0.3em]"
+					href={`${baseUrl}#about`}
+				>
+					About
+				</a>
+				<a
+					class="text-accent-muted no-underline hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline [&[aria-current=location]]:text-accent [&[aria-current=location]]:underline underline-offset-[0.3em]"
+					href={`${baseUrl}#experience`}
+				>
+					Experience
+				</a>
+				<a
+					class="text-accent-muted no-underline hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline [&[aria-current=location]]:text-accent [&[aria-current=location]]:underline underline-offset-[0.3em]"
+					href={`${baseUrl}#projects`}
+				>
+					Projects
+				</a>
+				<!--
+				<a
+					class="text-accent-muted no-underline hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline [&[aria-current=location]]:text-accent [&[aria-current=location]]:underline underline-offset-[0.3em]"
+					href={`${baseUrl}#publications`}
+				>
+					Publications
+				</a>
+				-->
 			</nav>
 		</header>
 		<slot />
@@ -100,124 +128,3 @@ const baseUrl = import.meta.env.BASE_URL;
 		</script>
 	</body>
 </html>
-
-<style>
-	:global(*) {
-		box-sizing: border-box;
-	}
-
-	:global(html) {
-		scroll-behavior: smooth;
-	}
-
-	:global(body) {
-		--accent: #17385f;
-		--accent-muted: #4a7099;
-		--accent-border: #b8c7d9;
-		--accent-surface: #f1f4f8;
-		--neutral-border: #d7dde5;
-		margin: 0;
-		background: #f7f9fc;
-		color: #202c3f;
-		font-family: Georgia, "Times New Roman", serif;
-		line-height: 1.7;
-	}
-
-	.site-header {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-		max-width: 960px;
-		margin: 0 auto;
-		padding: 1.5rem;
-		background: #f7f9fc;
-		border-bottom: 1px solid var(--neutral-border);
-	}
-
-	.site-name {
-		color: #202c3f;
-		font-size: 1.15rem;
-		font-weight: 700;
-		text-decoration: none;
-	}
-
-	nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-	}
-
-	nav a {
-		color: var(--accent-muted);
-		text-decoration: none;
-	}
-
-	.site-header nav a:hover,
-	.site-header nav a:focus-visible,
-	.site-header nav a[aria-current="location"] {
-		color: var(--accent);
-		text-decoration: underline;
-		text-underline-offset: 0.3em;
-	}
-
-	:global(main) {
-		max-width: 960px;
-		margin: 0 auto;
-		padding: 3rem 1.5rem 5rem;
-	}
-
-	:global(.page-title) {
-		margin: 0 0 0.75rem;
-		font-size: clamp(2rem, 5vw, 2.75rem);
-		font-weight: 400;
-		line-height: 1.15;
-	}
-
-	:global(.page-intro) {
-		max-width: 680px;
-		margin: 0 0 2rem;
-		color: var(--accent-muted);
-	}
-
-	:global(section[id]) {
-		scroll-margin-top: 6rem;
-	}
-
-	:global(article[id]) {
-		scroll-margin-top: 6rem;
-	}
-
-	@media (max-width: 600px) {
-		.site-header {
-			align-items: flex-start;
-			flex-direction: column;
-			gap: 0.75rem;
-		}
-
-		nav {
-			gap: 0.5rem 1rem;
-		}
-
-		:global(main) {
-			padding-top: 2rem;
-		}
-
-		:global(section[id]) {
-			scroll-margin-top: 8rem;
-		}
-
-		:global(article[id]) {
-			scroll-margin-top: 8rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		:global(html) {
-			scroll-behavior: auto;
-		}
-	}
-</style>
